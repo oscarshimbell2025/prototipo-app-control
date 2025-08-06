@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Pantalla 5</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: sans-serif;
+    }
+    .background {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: url('img/pantalla5.png') no-repeat center center;
+      background-size: cover;
+      z-index: 1;
+    }
+    .nav-button {
+      position: relative;
+      display: block;
+      margin: 12px auto;
+      padding: 12px 20px;
+      font-size: 16px;
+      background-color: #457b9d;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      opacity: 0.9;
+      z-index: 2;
+    }
+    .menu-float {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      font-size: 26px;
+      background: #1d3557;
+      color: white;
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      text-align: center;
+      line-height: 42px;
+      cursor: pointer;
+      z-index: 3;
+    }
+    .help-float {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      font-size: 24px;
+      background: #f4a261;
+      color: white;
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      text-align: center;
+      line-height: 42px;
+      cursor: pointer;
+      z-index: 3;
+    }
+    .help-text {
+      display: none;
+      position: fixed;
+      bottom: 70px;
+      left: 20px;
+      background: rgba(0,0,0,0.8);
+      color: white;
+      padding: 10px;
+      border-radius: 6px;
+      max-width: 250px;
+      z-index: 4;
+      font-size: 14px;
+    }
+  </style>
+  <script>
+    function toggleHelp() {
+      const help = document.getElementById('help-text');
+      help.style.display = help.style.display === 'block' ? 'none' : 'block';
+    }
+  </script>
+</head>
+<body>
+  <div class="background"></div>
+  <div style="position:absolute;bottom:40px;width:100%;z-index:2;">
+    <button class='nav-button' onclick="location.href='pantalla2.html'">Volver al menú</button>
+
+  </div>
+  <div class="menu-float" onclick="location.href='pantalla2.html'" title="Ir al menú">☰</div>
+  <div class="help-float" onclick="toggleHelp()" title="Ayuda">❓</div>
+  <div class="help-text" id="help-text">Esta pantalla permite al usuario interactuar con funcionalidades clave del aplicativo. Use los botones disponibles o el menú para navegar.</div>
+</body>
+</html>
